@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Pelajaran</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/?size=100&id=wsaXI0aea252&format=png&color=000000">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6c63ff, #7f7fd5);
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            /* DIPERKECIL */
+            margin: auto;
+            background: #f8f9fc;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+
+        }
+
+        .header h1 {
+            font-size: 25px;
+
+
+        }
+
+        .header h1 span {
+            color: #6c63ff;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #666;
+        }
+
+        .btn {
+            float: right;
+            padding: 5px 12px;
+            font-size: 11px;
+            border-radius: 20px;
+            border: none;
+        }
+
+        .sub-header {
+            display: inline-flex;
+            justify-content: center;
+            padding: 8px 20px;
+            background: #f3f4f6;
+            border-radius: 999px;
+            font-size: 14px;
+            color: #444;
+            margin-top: 15px;
+
+        }
+
+        .icon {
+            font-size: 14px;
+        }
+
+        .kelas {
+            color: #4f6ef7;
+            font-weight: 600;
+        }
+
+
+        .separator {
+            color: #999;
+            margin: 2px;
+        }
+
+
+        .wali {
+            color: #6b7cff;
+            font-weight: 600;
+        }
+
+        hr {
+            border: none;
+            border-top: 3px solid #6c63ff;
+            margin: 20px 0;
+            background: #f3f4f6;
+          
+        }
+
+        table {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;  
+        }
+        .table-wrapper {
+            border: 1px solid black;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        td,
+        th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        th {
+            padding-top: 10px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #6c63ff;
+            color: white;
+        }
+
+        .istirahat {
+            background-color: #ddd;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .keterangan {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f3f4f6;
+            border-radius: 12px;
+        }
+
+        .keterangan-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .keterangan-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .keterangan-item span {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .keterangan h1 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            white-space: nowrap;
+            display: inline-flex
+        }
+
+        .keterangan-item-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px 30px;
+            width: 100%;
+        }
+
+        .kotak {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .kotak p {
+            font-size: 14px;
+            color: #333;
+            margin-left: 25px;
+        }
+
+        .daftar-guru {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8ecec;
+            border-radius: 12px;
+        }
+
+        .daftar-guru h1 {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        .daftar-guru-item  {
+            font-size: 14px;
+           font-family: 'Inter', sans-serif;
+            color: black;
+            background-color: white;
+            margin-bottom: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+        }
+        .daftar-guru-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+            .guru-item {
+                font-weight: 700;
+                color: #6b7cff;
+            }
+            .catatan-box {
+                margin: 10px ;
+                background: #e6f2e8;
+                border-left: 5px solid #2e7d32;
+                border-radius: 12px;
+                padding: 16px;
+                width: 100%;
+            }
+                .catatan-box h3 {
+                    font-size: 16px;
+                    color: #2e7d32;
+                    margin-bottom: 12px;
+                }
+            .catatan-box li{
+               margin-bottom: 8px;
+               line-height: 1.5;
+               color: #444;
+            }
+            .catatan-box b {
+                color: #333;
+              
+            }
+            .catatan-list {
+                margin-left: 15px;
+            }
+            
+            footer.footer {
+                text-align: center;
+                padding: 12px 0;           
+                color: #333;
+                border-radius: 0 0 12px 12px;
+                margin-top: 20px;
+                font-size: 12px;
+            }
+            .garis {
+                border: none;
+                border-top: 1px solid #999;
+                margin: 20px 0;
+                background: #f3f4f6;
+                border-radius: 20px;
+            }
+
+        
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <button class="btn" onclick="window.print()">Print</button>
+
+        <div class="header">
+            <h1>📚 JADWAL PELAJARAN <span>KELAS 7D</span></h1>
+            <p>🏫SMP Hasanudin 10 Semarang -Semester Genap</p>
+
+            <div class="sub-header">
+                <span class="icon">🏫</span>
+                <span class="kelas">Kelas 7D</span>
+                <span class="separator">|</span>
+                <span class="text">SMP Hasanudin 10 Semarang</span>
+                <span class="wali"> Wali kelas: Umi Haniva</span>
+            </div>
+        </div>
+        <hr>
+        <table class="table-wrapper">
+            <tr>
+                <th>Pertemuan</th>
+                <th>Senin</th>
+                <th>Selasa</th>
+                <th>Rabu</th>
+                <th>Kamis</th>
+                <th>Jumat</th>
+                <th>Sabtu</th>
+            </tr>
+            <tr>
+                <td>Jam ke 1</td>
+                <td style="color:tomato;">IPS</td>
+                <td style="color:cornflowerblue;">B.Jawa</td>
+                <td style="color:darkorange;">B.Inggris</td>
+                <td style="color:darkgreen;">BTHQ</td>
+                <td style="color:darkgreen;">BTHQ</td>
+                <td style="color:darkred;">MTK</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 2</td>
+                <td style="color:tomato;">IPS</td>
+                <td style="color:cornflowerblue;">B.Jawa</td>
+                <td style="color:mediumpurple;">Seni Budaya</td>
+                <td style="color:darkgreen;">BTHQ</td>
+                <td style="color:darkgreen;">BTHQ</td>
+                <td style="color:darkred;">MTK</td>
+
+            </tr>
+            <tr class="istirahat">
+
+                <td></td>
+                <td colspan="6">ISTIRAHAT&SHOLAT DHUHA</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 3</td>
+                <td style="color:tomato;">IPS</td>
+                <td style="color:darkblue;">Penjas</td>
+                <td style="color:darkblue;">Penjas</td>
+                <td style="color:darkcyan;">IPA</td>
+                <td style="color:darkcyan;">PAI</td>
+                <td style="color:darkorange;">B.Inggris</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 4</td>
+                <td style="color:darkorchid;">BK</td>
+                <td style="color:darkblue;">Penjas</td>
+                <td style="color:darkturquoise;">Informatika</td>
+                <td style="color:darkcyan;">IPA</td>
+                <td style="color:aqua;">PAI</td>
+                <td style="color:darkorange;">B.Inggris</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 5</td>
+                <td style="color:darkturquoise;">Informatika</td>
+                <td style="color:green;">Aswaja</td>
+                <td style="color:aqua;">PAI</td>
+                <td style="color:dodgerblue;">B.Indonesia</td>
+                <td style="color:red;">PKN</td>
+                <td style="color:tomato;">IPS</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 6</td>
+                <td style="color:darkturquoise;">Informatika</td>
+                <td style="color:green;">Akhlak Mulia</td>
+                <td style="color:red;">PKN</td>
+                <td style="color:dodgerblue;">B.Indonesia</td>
+                <td style="color:red;">PKN</td>
+                <td style="color:darkcyan;">IPA</td>
+            </tr>
+            <tr class="istirahat">
+                <td></td>
+                <td colspan="6">ISTIRAHAT&SHOLAT DZUHUR</td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 7</td>
+                <td style="color:dodgerblue;">B. Indonesia</td>
+                <td style="color:darkcyan;">IPA</td>
+                <td style="color:dodgerblue;">B.Indonesia</td>
+                <td style="color:mediumpurple;">Seni Budaya</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+
+                <td>Jam ke 8</td>
+                <td style="color:dodgerblue;">B. Indonesia</td>
+                <td style="color:darkcyan;">IPA</td>
+                <td style="color:darkred;">MTK</td>
+                <td style="color:mediumpurple;">Seni Budaya</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </table>
+
+        <div class="keterangan">
+            <h1>📌 Keterangan Mata Pelajaran</h1>
+            <div class="keterangan-item-wrapper">
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: tomato;"></div>
+                    <p>IPS</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: cornflowerblue;"></div>
+                    <p>B. Jawa</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkorange;"></div>
+                    <p>B.Inggris</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkgreen;"></div>
+                    <p>BTHQ</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: mediumpurple;"></div>
+                    <p>Seni Budaya</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkblue;"></div>
+                    <p>Penjas</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkcyan;"></div>
+                    <p>IPA</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: aqua;"></div>
+                    <p>PAI</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkorchid;"></div>
+                    <p>BK</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkturquoise;"></div>
+                    <p>Informatika</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: green;"></div>
+                    <p>Aswaja / Akhlak Mulia</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: dodgerblue;"></div>
+                    <p>B.Indonesia</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: red;"></div>
+                    <p>PKN</p>
+                </div>
+
+                <div class="keterangan-item">
+                    <div class="kotak" style="background-color: darkred;"></div>
+                    <p>MTK</p>
+                </div>
+            </div>
+        </div>
+        <div class="daftar-guru">
+            <h1>👩‍🏫 Daftar Guru Pengajar</h1>
+            <div class="daftar-guru-grid">
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">B.inggris:</span>Umi Haniva</p>
+            </div>
+             <div class="daftar-guru-item">
+                <p><span class="guru-item">Seni Budaya:</span>Tamam Qomarun</p>
+            </div>
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">PAI:</span>Umi Kulsum</p>
+            </div>
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">IPA:</span>Andi Prasetyo</p>
+            </div>
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">IPA:</span>Andi Prasetyo</p>
+            </div>
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">IPA:</span>Andi Prasetyo</p>
+            </div>
+            <div class="daftar-guru-item">
+                <p><span class="guru-item">IPA:</span>Andi Prasetyo</p>
+            </div>
+        </div>
+    </div>
+    <div class="catatan-box">
+        <h3>📝 Catatan</h3>
+       <ul class="catatan-list">
+        <li>🔔<b>Upacara Bendera:</b> Setiap hari Senin, jam 07.00 - 07.30</li>
+        <li>🎽<b>Seragam:</b> Senin-Selasa(Putih Biru) Rabu(Hijau) kamis(Merah) Jumat(Batik) Sabtu(Pramuka) </li>
+        <li>📚 <b>Ekstrakurikuler:</b> Selasa & Kamis (14.00 - 16.00)</li>
+        <li>⏱️ <b>Jumat:</b> Sholat Jumat di sekolah</li>
+        <li>💡 <b>Piket Kelas:</b> Dilaksanakan setelah pulang sekolah</li>
+       </ul>
+    </div>
+    <hr class="garis"> 
+    <footer class="footer">
+        <p>&copy;  2026 SMP | Jadwal ini dapat berubah sesuai kebijakan sekolah <br>Dibuat dengan ❤️ untuk kelas 7 yang semangat belajar!</p>
+    </footer>
+</div>
+</body>
+</html>
